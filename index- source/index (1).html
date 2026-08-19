@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title> Chikondi Human rights Activists — Human Rights Reporting &amp; Awareness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0D0D0D;
+    --ink-soft:#1c1c1a;
+    --paper:#F6F3EA;
+    --paper-dim:#EDE8DA;
+    --line:#DCD5C2;
+    --green:#1B6B3A;
+    --green-deep:#0F4426;
+    --green-light:#DEEBE1;
+    --red:#B3261E;
+    --red-deep:#7A1815;
+    --red-light:#F6E1DF;
+    --orange:#D9720E;
+    --orange-deep:#8F4B08;
+    --orange-light:#FBE8D3;
+    --white:#FFFDF8;
+    --shadow: 0 1px 0 rgba(13,13,13,0.06);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces',serif; font-weight:600; letter-spacing:-0.01em; color:var(--ink);}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  button{font-family:'Inter',sans-serif; cursor:pointer;}
+  ::selection{background:var(--orange); color:var(--white);}
+
+  /* ---------- layout shell ---------- */
+  #app{min-height:100vh; display:flex; flex-direction:column;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  .topbar{
+    background:var(--ink);
+    color:var(--paper);
+    border-bottom:3px solid var(--green);
+  }
+  .topbar-inner{
+    max-width:1080px; margin:0 auto; padding:0 28px;
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:700; font-size:20px; letter-spacing:-0.01em; cursor:pointer;}
+  .brand-mark{
+    width:30px; height:30px; border-radius:50%;
+    background:conic-gradient(var(--green) 0deg 130deg, var(--orange) 130deg 250deg, var(--red) 250deg 360deg);
+    flex:none;
+    position:relative;
+  }
+  .brand-mark::after{content:"";position:absolute; inset:6px; background:var(--ink); border-radius:50%;}
+  .nav-links{display:flex; align-items:center; gap:4px; flex-wrap:wrap;}
+  .nav-btn{
+    background:transparent; border:none; color:var(--paper);
+    padding:9px 14px; font-size:14px; font-weight:500; border-radius:5px;
+    opacity:0.78; transition:opacity .15s, background .15s;
+  }
+  .nav-btn:hover{opacity:1; background:rgba(255,255,255,0.08);}
+  .nav-btn.active{opacity:1; background:rgba(255,255,255,0.12);}
+  .nav-btn.cta{background:var(--red); opacity:1; color:var(--white);}
+  .nav-btn.cta:hover{background:var(--red-deep);}
+  .nav-user{font-size:13px; opacity:0.7; padding:0 8px; font-family:'IBM Plex Mono',monospace;}
+
+  main{flex:1;}
+  footer{
+    background:var(--ink); color:var(--paper); padding:34px 0; margin-top:60px;
+    font-size:13px; opacity:0.72;
+  }
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  /* ---------- buttons / form controls ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 20px; border-radius:5px; font-size:14px; font-weight:600;
+    border:1.5px solid var(--ink); background:transparent; color:var(--ink);
+    transition:transform .1s, background .15s, color .15s;
+  }
+  .btn:hover{background:var(--ink); color:var(--paper);}
+  .btn:active{transform:scale(0.98);}
+  .btn-solid{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .btn-solid:hover{background:var(--ink-soft);}
+  .btn-green{background:var(--green); border-color:var(--green); color:var(--white);}
+  .btn-green:hover{background:var(--green-deep); color:var(--white);}
+  .btn-red{background:var(--red); border-color:var(--red); color:var(--white);}
+  .btn-red:hover{background:var(--red-deep); color:var(--white);}
+  .btn-orange{background:var(--orange); border-color:var(--orange); color:var(--white);}
+  .btn-orange:hover{background:var(--orange-deep); color:var(--white);}
+  .btn-ghost{border-color:var(--line); color:var(--ink);}
+  .btn-ghost:hover{background:var(--paper-dim); color:var(--ink);}
+  .btn-sm{padding:7px 13px; font-size:13px;}
+  .btn:disabled{opacity:0.4; cursor:not-allowed; background:transparent; color:var(--ink);}
+
+  label{display:block; font-size:13px; font-weight:600; margin:0 0 6px; color:var(--ink-soft);}
+  .field{margin-bottom:18px;}
+  .hint{font-size:12px; color:#6b6a63; margin-top:5px;}
+  input[type=text], input[type=email], input[type=password], input[type=date], input[type=tel], select, textarea{
+    width:100%; padding:11px 13px; border:1.5px solid var(--line); border-radius:5px;
+    background:var(--white); color:var(--ink); font-size:14px; font-family:'Inter',sans-serif;
+  }
+  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--green);}
+  textarea{resize:vertical; min-height:90px;}
+  .radio-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .radio-opt{display:flex; align-items:center; gap:7px; font-size:14px; font-weight:500;}
+  .check-row{display:flex; align-items:flex-start; gap:9px; background:var(--orange-light); border:1px solid var(--orange); border-radius:6px; padding:13px 14px;}
+
+  /* ---------- generic pieces ---------- */
+  .card{background:var(--white); border:1px solid var(--line); border-radius:9px; padding:22px;}
+  .badge{display:inline-block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding:4px 9px; border-radius:20px;}
+  .b-green{background:var(--green-light); color:var(--green-deep);}
+  .b-red{background:var(--red-light); color:var(--red-deep);}
+  .b-orange{background:var(--orange-light); color:var(--orange-deep);}
+  .b-ink{background:#e6e3d8; color:var(--ink);}
+  .divider{height:1px; background:var(--line); margin:22px 0; border:none;}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media(max-width:760px){.grid-2,.grid-3{grid-template-columns:1fr;} .topbar-inner{flex-direction:column; height:auto; padding:12px 0; gap:8px;}}
+
+  /* stamp signature element */
+  .stamp{
+    width:56px; height:56px; border-radius:50%; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace; font-size:9px; font-weight:600; text-align:center;
+    transform:rotate(-6deg); position:relative; border:2px solid currentColor;
+  }
+  .stamp::before{content:""; position:absolute; inset:4px; border:1px dashed currentColor; border-radius:50%; opacity:.55;}
+  .stamp span{position:relative; z-index:1; line-height:1.15;}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--ink); color:var(--paper); padding:64px 0 56px; position:relative; overflow:hidden;}
+  .hero-band{position:absolute; left:0; right:0; bottom:0; height:6px; background:linear-gradient(90deg, var(--green) 0 34%, var(--orange) 34% 67%, var(--red) 67% 100%);}
+  .hero .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--orange); margin-bottom:14px;}
+  .hero h1{font-size:46px; line-height:1.08; margin:0 0 18px; max-width:640px; color:var(--white);}
+  .hero p{font-size:16px; max-width:520px; opacity:.82; margin:0 0 28px;}
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .hero-stats{display:flex; gap:34px; margin-top:46px; flex-wrap:wrap;}
+  .hero-stat .num{font-family:'Fraunces',serif; font-size:30px; font-weight:600;}
+  .hero-stat .lbl{font-size:12px; opacity:.65; text-transform:uppercase; letter-spacing:.06em; margin-top:2px;}
+
+  section{padding:50px 0;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:24px; gap:12px; flex-wrap:wrap;}
+  .section-head h2{font-size:26px; margin:0;}
+  .section-head .sub{font-size:13px; color:#6b6a63;}
+
+  .post-card{background:var(--white); border:1px solid var(--line); border-radius:9px; overflow:hidden; display:flex; flex-direction:column;}
+  .post-top{height:6px;}
+  .post-body{padding:18px 20px 20px;}
+  .post-body h3{font-size:17px; margin:0 0 8px;}
+  .post-body p{font-size:14px; color:#4b4a44; margin:0 0 12px;}
+  .post-meta{display:flex; justify-content:space-between; font-size:12px; color:#8a8880; font-family:'IBM Plex Mono',monospace;}
+
+  details.faq{background:var(--white); border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin-bottom:10px;}
+  details.faq summary{cursor:pointer; font-weight:600; font-size:15px; list-style:none; display:flex; justify-content:space-between; align-items:center;}
+  details.faq summary::-webkit-details-marker{display:none;}
+  details.faq summary::after{content:"+"; font-size:20px; color:var(--green); font-weight:400;}
+  details.faq[open] summary::after{content:"–";}
+  details.faq p{font-size:14px; color:#4b4a44; margin:10px 0 0;}
+
+  /* case list */
+  .case-row{
+    display:flex; align-items:center; gap:16px; padding:16px 18px;
+    background:var(--white); border:1px solid var(--line); border-radius:8px; margin-bottom:10px;
+    cursor:pointer; transition:border-color .15s;
+  }
+  .case-row:hover{border-color:var(--ink);}
+  .case-row .id{font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8a8880; min-width:112px;}
+  .case-row .info{flex:1; min-width:0;}
+  .case-row .cat{font-weight:600; font-size:14.5px; margin-bottom:3px;}
+  .case-row .desc{font-size:13px; color:#6b6a63; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .case-row .meta{font-size:12px; color:#8a8880; text-align:right; min-width:110px;}
+
+  .filter-bar{display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap;}
+  .filter-bar select{width:auto; padding:8px 12px; font-size:13px;}
+
+  .audit-item{display:flex; gap:12px; padding:10px 0; border-bottom:1px dashed var(--line); font-size:13px;}
+  .audit-item:last-child{border-bottom:none;}
+  .audit-dot{width:8px; height:8px; border-radius:50%; background:var(--green); margin-top:5px; flex:none;}
+  .audit-item .when{font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8a8880; margin-top:2px;}
+
+  .bar-chart{display:flex; align-items:flex-end; gap:10px; height:170px; padding-top:10px;}
+  .bar-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;}
+  .bar-fill{width:100%; max-width:38px; border-radius:4px 4px 0 0;}
+  .bar-label{font-size:10.5px; color:#6b6a63; margin-top:7px; text-align:center;}
+  .bar-value{font-family:'IBM Plex Mono',monospace; font-size:11px; margin-bottom:5px; color:var(--ink);}
+
+  .donut{width:150px; height:150px; border-radius:50%; flex:none;}
+  .legend-item{display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:8px;}
+  .legend-dot{width:10px; height:10px; border-radius:3px; flex:none;}
+
+  .login-shell{max-width:420px; margin:60px auto; padding:0 20px;}
+  .quick-login{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;}
+
+  .empty{text-align:center; padding:50px 20px; color:#8a8880;}
+  .empty .stampish{font-size:40px; margin-bottom:10px;}
+
+  .toast{
+    position:fixed; bottom:22px; right:22px; background:var(--ink); color:var(--paper);
+    padding:13px 18px; border-radius:7px; font-size:13.5px; border-left:4px solid var(--green);
+    box-shadow:0 6px 20px rgba(0,0,0,0.25); z-index:999; max-width:320px;
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   DATA MODEL (in-memory demo store — no backend, resets on reload)
+   ============================================================ */
+const CATEGORIES = [
+  "Children's Rights","Right to Education","Right to Health",
+  "Equality and Non-Discrimination","Labour Rights",
+  "Freedom of Expression","Privacy Rights","Rights of Persons with Disabilities"
+];
+
+const STATUSES = {
+  submitted:      {label:"Submitted",       color:"var(--orange)", badge:"b-orange"},
+  under_review:   {label:"Under review",    color:"var(--orange)", badge:"b-orange"},
+  assigned:       {label:"Assigned",        color:"var(--green)",  badge:"b-green"},
+  info_requested: {label:"Info requested",  color:"var(--red)",    badge:"b-red"},
+  resolved:       {label:"Resolved",        color:"var(--green)",  badge:"b-green"},
+  closed:         {label:"Closed",          color:"var(--ink)",    badge:"b-ink"}
+};
+
+let uidCounter = 1000;
+function uid(prefix){ uidCounter++; return prefix + uidCounter; }
+function caseId(n){ return "HR-2026-" + String(n).padStart(4,"0"); }
+function fmtDate(d){ return new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); }
+function fmtDateTime(d){ return new Date(d).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+
+const state = {
+  view: 'home',
+  params: {},
+  currentUser: null,
+  toast: null,
+  filter: { status:'all', category:'all' },
+
+  users: [
+    {id:'u1', name:'Chanda Mwansa', email:'chanda@example.com', password:'demo123', role:'citizen'},
+    {id:'u2', name:'Grace Banda',   email:'officer1@icu.gov',  password:'demo123', role:'officer'},
+    {id:'u3', name:'Joseph Tembo',  email:'officer2@icu.gov',  password:'demo123', role:'officer'},
+    {id:'u4', name:'Mutale Phiri',  email:'admin@icu.gov',     password:'demo123', role:'admin'},
+  ],
+
+  cases: [],
+  posts: []
+};
+
+function seed(){
+  const mk = (n, category, status, desc, assignedTo, reporterId, anonymous, daysAgo) => {
+    const created = new Date(Date.now() - daysAgo*86400000).toISOString();
+    const c = {
+      id: caseId(n), category, status, description: desc,
+      date: created.slice(0,10), location: 'Lusaka, Zambia',
+      nature: 'Alleged violation reported by ' + (anonymous ? 'an anonymous source' : 'a registered user'),
+      supportInfo: 'Photos and witness statement available on request.',
+      contactPref: anonymous ? 'none' : 'email',
+      anonymous, reporterId: anonymous ? null : reporterId,
+      reporterName: anonymous ? null : (state.users.find(u=>u.id===reporterId)||{}).name,
+      assignedTo, createdAt: created,
+      auditLog: [{action:'Report submitted', by: anonymous ? 'Anonymous reporter' : (state.users.find(u=>u.id===reporterId)||{}).name, at: created}]
+    };
+    if(assignedTo){
+      c.auditLog.push({action:'Case assigned to '+(state.users.find(u=>u.id===assignedTo)||{}).name, by:'Grace Banda', at: created});
+    }
+    if(status!=='submitted'){
+      c.auditLog.push({action:'Status changed to '+STATUSES[status].label, by:(state.users.find(u=>u.id===assignedTo)||{name:'Officer'}).name, at: created});
+    }
+    return c;
+  };
+
+  state.cases = [
+    mk(1,"Right to Education","resolved","School in Kanyama denied enrolment to a child without a birth certificate.",'u2','u1',false,40),
+    mk(2,"Labour Rights","under_review","Factory workers report unpaid overtime over three consecutive months.",null,null,true,22),
+    mk(3,"Equality and Non-Discrimination","assigned","Job applicant alleges rejection on the basis of disability during interview.",'u3','u1',false,15),
+    mk(4,"Children's Rights","info_requested","Concern raised about child labour at a market in Kitwe.",'u2',null,true,9),
+    mk(5,"Freedom of Expression","closed","Community journalist reports intimidation after publishing a local report.",'u2','u1',false,60),
+    mk(6,"Right to Health","submitted","Clinic reportedly turning away patients without upfront payment for emergency care.",null,null,true,3),
+    mk(7,"Privacy Rights","assigned","Personal data allegedly shared without consent by a local service provider.",'u3',null,true,6),
+    mk(8,"Rights of Persons with Disabilities","resolved","Public building lacking wheelchair access despite prior commitments.",'u3','u1',false,33),
+  ];
+  uidCounter = 1000 + state.cases.length;
+
+  state.posts = [
+    {id:uid('p'), type:'campaign', title:'Know Your Rights: 16 Days of Activism', body:'A province-wide campaign on gender-based violence prevention, running workshops in five districts and distributing printed guides in three local languages.', views:2140, engagements:312, feedback:41, publishedAt:new Date(Date.now()-14*86400000).toISOString()},
+    {id:uid('p'), type:'article', title:'Understanding the Right to Education', body:'A plain-language explainer on what the right to education guarantees, common barriers children face, and how to report a school denying enrolment.', views:1580, engagements:190, feedback:22, publishedAt:new Date(Date.now()-27*86400000).toISOString()},
+    {id:uid('p'), type:'announcement', title:'New anonymous reporting channel now live', body:'Reporters can now submit a human-rights concern without providing any identifying information, while still receiving a case reference to track status.', views:3010, engagements:88, feedback:9, publishedAt:new Date(Date.now()-5*86400000).toISOString()},
+    {id:uid('p'), type:'faq', title:'Frequently Asked Questions', body:'Answers to common questions about submitting a report, how cases are reviewed, and what happens after a case is closed.', views:990, engagements:60, feedback:14, publishedAt:new Date(Date.now()-45*86400000).toISOString()},
+  ];
+}
+seed();
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function navigate(view, params){ state.view = view; state.params = params || {}; window.scrollTo(0,0); render(); }
+function showToast(msg){ state.toast = msg; render(); setTimeout(()=>{ state.toast=null; renderToastOnly(); }, 3200); }
+function renderToastOnly(){ const t=document.getElementById('toast-slot'); if(t) t.innerHTML = state.toast ? toastHtml() : ''; }
+function toastHtml(){ return state.toast ? `<div class="toast">${state.toast}</div>` : ''; }
+function esc(s){ return (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function isOfficer(){ return state.currentUser && (state.currentUser.role==='officer' || state.currentUser.role==='admin'); }
+function myCases(){ if(!state.currentUser) return []; return state.cases.filter(c=>c.reporterId===state.currentUser.id); }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+function renderNav(){
+  const u = state.currentUser;
+  let links = '';
+  links += navBtn('home','Awareness');
+  if(!u){
+    links += navBtn('report','Report a concern');
+    links += navBtn('track','Track a case');
+    links += `<button class="nav-btn cta" onclick="navigate('login')">Log in</button>`;
+  } else if(u.role==='citizen'){
+    links += navBtn('report','Report a concern');
+    links += navBtn('mycases','My reports');
+  } else {
+    links += navBtn('dashboard','Dashboard');
+    links += navBtn('cases','Cases');
+    links += navBtn('awareness-admin','Publish');
+    links += navBtn('stats','Statistics');
+  }
+  return `
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="navigate('home')"><div class="brand-mark"></div>Haki Register</div>
+      <div class="nav-links">
+        ${links}
+        ${u ? `<span class="nav-user">${esc(u.name)} · ${u.role}</span><button class="nav-btn" onclick="doLogout()">Log out</button>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+function navBtn(view,label){
+  return `<button class="nav-btn ${state.view===view?'active':''}" onclick="navigate('${view}')">${label}</button>`;
+}
+
+/* ============================================================
+   HOME / PUBLIC AWARENESS PAGE
+   ============================================================ */
+function typeColor(t){ return t==='campaign'?'var(--red)': t==='article'?'var(--green)': t==='announcement'?'var(--orange)':'var(--ink)'; }
+function typeBadge(t){ return t==='campaign'?'b-red': t==='article'?'b-green': t==='announcement'?'b-orange':'b-ink'; }
+
+function renderHome(){
+  const resolved = state.cases.filter(c=>c.status==='resolved'||c.status==='closed').length;
+  const open = state.cases.length - resolved;
+  const posts = [...state.posts].sort((a,b)=> new Date(b.publishedAt)-new Date(a.publishedAt));
+  const faqPost = posts.find(p=>p.type==='faq');
+  const others = posts.filter(p=>p.type!=='faq');
+
+  return `
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Human Rights Reporting &amp; Awareness</div>
+      <h1>Report a concern. Track a case. Know your rights.</h1>
+      <p>A secure channel for reporting human-rights concerns and following their progress — plus resources to help every citizen understand and defend their rights.</p>
+      <div class="hero-actions">
+        <button class="btn btn-red" onclick="navigate('report')">Report a concern</button>
+        <button class="btn btn-ghost" style="border-color:rgba(246,243,234,0.35); color:var(--paper);" onclick="navigate('track')">Track a case</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">${state.cases.length}</div><div class="lbl">Reports received</div></div>
+        <div class="hero-stat"><div class="num">${resolved}</div><div class="lbl">Cases resolved</div></div>
+        <div class="hero-stat"><div class="num">${open}</div><div class="lbl">Currently open</div></div>
+        <div class="hero-stat"><div class="num">${CATEGORIES.length}</div><div class="lbl">Rights categories</div></div>
+      </div>
+    </div>
+    <div class="hero-band"></div>
+  </div>
+
+  <section class="wrap">
+    <div class="section-head">
+      <h2>Awareness &amp; campaigns</h2>
+      <div class="sub">Published resources and ongoing campaigns</div>
+    </div>
+    <div class="grid-3">
+      ${others.map(p=>`
+        <div class="post-card">
+          <div class="post-top" style="background:${typeColor(p.type)}"></div>
+          <div class="post-body">
+            <span class="badge ${typeBadge(p.type)}">${p.type}</span>
+            <h3 style="margin-top:10px;">${esc(p.title)}</h3>
+            <p>${esc(p.body)}</p>
+            <div class="post-meta"><span>${p.views} views</span><span>${fmtDate(p.publishedAt)}</span></div>
+          </div>
+        </div>`).join('')}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0;">
+    <div class="section-head"><h2>Frequently asked questions</h2></div>
+    <details class="faq" open>
+      <summary>Can I report a concern without giving my name?</summary>
+      <p>Yes. The reporting form has an anonymous option. You'll still receive a case reference so you can check on progress later.</p>
+    </details>
+    <details class="faq">
+      <summary>What happens after I submit a report?</summary>
+      <p>Your report is reviewed, categorised, and assigned to a human-rights officer, who will update the case status as it moves through review, information gathering, and resolution.</p>
+    </details>
+    <details class="faq">
+      <summary>How long does a case take to resolve?</summary>
+      <p>It depends on the nature and complexity of the concern. Every status change is logged, and you can track progress at any time using your case reference.</p>
+    </details>
+    ${faqPost?`<details class="faq"><summary>${esc(faqPost.title)}</summary><p>${esc(faqPost.body)}</p></details>`:''}
+  </section>
+
+  <section class="wrap" style="padding-top:0;">
+    <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; background:var(--green-light); border-color:var(--green);">
+      <div>
+        <h3 style="margin:0 0 6px;">Working on human-rights cases?</h3>
+        <div style="font-size:14px; color:#3a3a35;">Officers and administrators can log in to review reports, manage cases, and publish awareness content.</div>
+      </div>
+      <button class="btn btn-green" onclick="navigate('login')">Officer / admin log in</button>
+    </div>
+  </section>
+  `;
+}
+
+/* ============================================================
+   LOGIN / REGISTER
+   ============================================================ */
+function renderLogin(){
+  return `
+  <div class="login-shell">
+    <h2 style="margin-bottom:4px;">Log in</h2>
+    <div style="font-size:14px; color:#6b6a63; margin-bottom:24px;">Access your reports, or the officer dashboard.</div>
+    <div class="card">
+      <div class="field"><label>Email</label><input type="email" id="li-email" placeholder="name@example.com"></div>
+      <div class="field"><label>Password</label><input type="password" id="li-pass" placeholder="••••••••"></div>
+      <div id="li-error" style="color:var(--red); font-size:13px; margin-bottom:12px; display:none;"></div>
+      <button class="btn btn-solid" style="width:100%; justify-content:center;" onclick="doLogin()">Log in</button>
+      <div class="divider"></div>
+      <div style="font-size:13px; color:#6b6a63; margin-bottom:10px;">Quick demo access</div>
+      <div class="quick-login">
+        <button class="btn btn-ghost btn-sm" onclick="quickLogin('chanda@example.com')">Citizen demo</button>
+        <button class="btn btn-ghost btn-sm" onclick="quickLogin('officer1@icu.gov')">Officer demo</button>
+        <button class="btn btn-ghost btn-sm" onclick="quickLogin('admin@icu.gov')">Admin demo</button>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:16px; font-size:13.5px;">
+      New here? <a href="#" onclick="navigate('register'); return false;" style="color:var(--green); font-weight:600;">Create an account</a>
+    </div>
+  </div>`;
+}
+function doLogin(){
+  const email = document.getElementById('li-email').value.trim().toLowerCase();
+  const pass = document.getElementById('li-pass').value;
+  const u = state.users.find(x=>x.email.toLowerCase()===email && x.password===pass);
+  const err = document.getElementById('li-error');
+  if(!u){ err.style.display='block'; err.textContent='That email and password combination was not found.'; return; }
+  state.currentUser = u;
+  navigate(isOfficer()?'dashboard':'home');
+  showToast('Welcome back, '+u.name.split(' ')[0]+'.');
+}
+function quickLogin(email){
+  const u = state.users.find(x=>x.email===email);
+  state.currentUser = u;
+  navigate(isOfficer()?'dashboard':'home');
+  showToast('Signed in as '+u.name+'.');
+}
+function doLogout(){ state.currentUser=null; navigate('home'); showToast('Logged out.'); }
+
+function renderRegister(){
+  return `
+  <div class="login-shell">
+    <h2 style="margin-bottom:4px;">Create an account</h2>
+    <div style="font-size:14px; color:#6b6a63; margin-bottom:24px;">Register to submit reports under your name and track them from one place.</div>
+    <div class="card">
+      <div class="field"><label>Full name</label><input type="text" id="rg-name" placeholder="Your full name"></div>
+      <div class="field"><label>Email</label><input type="email" id="rg-email" placeholder="name@example.com"></div>
+      <div class="field"><label>Password</label><input type="password" id="rg-pass" placeholder="Choose a password"></div>
+      <div id="rg-error" style="color:var(--red); font-size:13px; margin-bottom:12px; display:none;"></div>
+      <button class="btn btn-solid" style="width:100%; justify-content:center;" onclick="doRegister()">Create account</button>
+    </div>
+    <div style="text-align:center; margin-top:16px; font-size:13.5px;">
+      Already registered? <a href="#" onclick="navigate('login'); return false;" style="color:var(--green); font-weight:600;">Log in</a>
+    </div>
+  </div>`;
+}
+function doRegister(){
+  const name = document.getElementById('rg-name').value.trim();
+  const email = document.getElementById('rg-email').value.trim();
+  const pass = document.getElementById('rg-pass').value;
+  const err = document.getElementById('rg-error');
+  if(!name || !email || !pass){ err.style.display='block'; err.textContent='Fill in every field to continue.'; return; }
+  if(state.users.some(u=>u.email.toLowerCase()===email.toLowerCase())){ err.style.display='block'; err.textContent='An account with that email already exists.'; return; }
+  const u = {id:uid('u'), name, email, password:pass, role:'citizen'};
+  state.users.push(u);
+  state.currentUser = u;
+  navigate('home');
+  showToast('Account created. Welcome, '+name.split(' ')[0]+'.');
+}
+
+/* ============================================================
+   REPORT FORM
+   ============================================================ */
+function renderReportForm(){
+  const u = state.currentUser;
+  return `
+  <div class="wrap" style="max-width:700px; padding-top:40px;">
+    <h2 style="margin-bottom:4px;">Report a human-rights concern</h2>
+    <div style="font-size:14px; color:#6b6a63; margin-bottom:26px;">All reports are reviewed by a human-rights officer. You can report anonymously.</div>
+
+    <div class="check-row" style="margin-bottom:24px;">
+      <input type="checkbox" id="rf-anon" style="margin-top:2px;" onchange="document.getElementById('rf-name-field').style.display=this.checked?'none':'block'">
+      <div>
+        <div style="font-weight:600; font-size:14px;">Submit this report anonymously</div>
+        <div style="font-size:13px; color:#5a4522;">Your name will not be recorded. You'll still get a case reference to track progress.</div>
+      </div>
+    </div>
+
+    <div id="rf-name-field" class="field" ${u && !u.role!=='citizen' ? '' : ''}>
+      <label>Your name</label>
+      <input type="text" id="rf-name" value="${u && u.role==='citizen' ? esc(u.name):''}" placeholder="Full name">
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Report category</label>
+        <select id="rf-category">${CATEGORIES.map(c=>`<option>${c}</option>`).join('')}</select>
+      </div>
+      <div class="field">
+        <label>Date of incident</label>
+        <input type="date" id="rf-date" value="${new Date().toISOString().slice(0,10)}">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>General location</label>
+      <input type="text" id="rf-location" placeholder="Town / district, province">
+    </div>
+
+    <div class="field">
+      <label>Description</label>
+      <textarea id="rf-desc" placeholder="Describe what happened, in as much detail as you can."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Nature of concern</label>
+      <input type="text" id="rf-nature" placeholder="e.g. denial of access, discrimination, unsafe conditions">
+    </div>
+
+    <div class="field">
+      <label>Supporting information <span style="font-weight:400; color:#8a8880;">(optional)</span></label>
+      <textarea id="rf-support" placeholder="Witnesses, documents, photos you can provide on request."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Contact preference</label>
+      <div class="radio-row">
+        <label class="radio-opt"><input type="radio" name="rf-contact" value="email" checked> Email</label>
+        <label class="radio-opt"><input type="radio" name="rf-contact" value="phone"> Phone</label>
+        <label class="radio-opt"><input type="radio" name="rf-contact" value="none"> Don't contact me</label>
+      </div>
+    </div>
+
+    <div id="rf-error" style="color:var(--red); font-size:13px; margin-bottom:14px; display:none;"></div>
+    <button class="btn btn-red" onclick="submitReport()">Submit report</button>
+  </div>`;
+}
+function submitReport(){
+  const anon = document.getElementById('rf-anon').checked;
+  const name = document.getElementById('rf-name').value.trim();
+  const category = document.getElementById('rf-category').value;
+  const date = document.getElementById('rf-date').value;
+  const location = document.getElementById('rf-location').value.trim();
+  const desc = document.getElementById('rf-desc').value.trim();
+  const nature = document.getElementById('rf-nature').value.trim();
+  const support = document.getElementById('rf-support').value.trim();
+  const contact = document.querySelector('input[name=rf-contact]:checked').value;
+  const err = document.getElementById('rf-error');
+
+  if(!location || !desc || !nature || (!anon && !name)){
+    err.style.display='block'; err.textContent='Please fill in location, description, and nature of concern' + (anon?'.':', and your name.');
+    return;
+  }
+  const n = state.cases.length + 1;
+  const c = {
+    id: caseId(1000+n), category, status:'submitted', description:desc, date, location, nature,
+    supportInfo: support, contactPref: contact, anonymous: anon,
+    reporterId: anon ? null : (state.currentUser ? state.currentUser.id : null),
+    reporterName: anon ? null : name,
+    assignedTo: null, createdAt: new Date().toISOString(),
+    auditLog: [{action:'Report submitted', by: anon ? 'Anonymous reporter' : name, at: new Date().toISOString()}]
+  };
+  state.cases.unshift(c);
+  navigate('confirm', {caseId:c.id});
+}
+function renderConfirm(){
+  const id = state.params.caseId;
+  return `
+  <div class="login-shell" style="text-align:center;">
+    <div class="stamp" style="color:var(--green); margin:0 auto 18px; transform:rotate(-4deg);"><span>HAKI<br>FILED</span></div>
+    <h2>Report submitted</h2>
+    <p style="color:#6b6a63; font-size:14.5px;">Your report has been logged. Keep this reference to track its status.</p>
+    <div class="card mono" style="font-size:20px; font-weight:600; margin:20px 0; letter-spacing:.03em;">${id}</div>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn btn-solid" onclick="navigate('track', {q:'${id}'})">Track this case</button>
+      <button class="btn btn-ghost" onclick="navigate('home')">Back to home</button>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   TRACK A CASE (public — by case ID) / MY REPORTS (logged-in citizen)
+   ============================================================ */
+function renderTrack(){
+  const q = state.params.q || '';
+  const found = q ? state.cases.find(c=>c.id.toLowerCase()===q.trim().toLowerCase()) : null;
+  return `
+  <div class="wrap" style="max-width:640px; padding-top:40px;">
+    <h2 style="margin-bottom:4px;">Track a case</h2>
+    <div style="font-size:14px; color:#6b6a63; margin-bottom:22px;">Enter the case reference you received when you submitted your report.</div>
+    <div style="display:flex; gap:10px; margin-bottom:24px;">
+      <input type="text" id="tr-q" placeholder="HR-2026-0001" value="${esc(q)}" style="font-family:'IBM Plex Mono',monospace;">
+      <button class="btn btn-solid" onclick="navigate('track',{q:document.getElementById('tr-q').value})">Search</button>
+    </div>
+    ${q ? (found ? caseStatusCard(found) : `<div class="empty">No case found for <span class="mono">${esc(q)}</span>. Check the reference and try again.</div>`) : ''}
+  </div>`;
+}
+function caseStatusCard(c){
+  const st = STATUSES[c.status];
+  const steps = ['submitted','under_review','assigned','resolved'];
+  const idx = Math.max(0, steps.indexOf(c.status==='info_requested'?'assigned':(c.status==='closed'?'resolved':c.status)));
+  return `
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
+      <div>
+        <div class="mono" style="font-size:12px; color:#8a8880;">${c.id}</div>
+        <div style="font-weight:600; font-size:17px;">${esc(c.category)}</div>
+      </div>
+      <span class="badge ${st.badge}">${st.label}</span>
+    </div>
+    <div style="display:flex; gap:4px; margin-bottom:16px;">
+      ${steps.map((s,i)=>`<div style="flex:1; height:6px; border-radius:3px; background:${i<=idx?'var(--green)':'var(--line)'};"></div>`).join('')}
+    </div>
+    <div style="font-size:14px; color:#4b4a44; margin-bottom:14px;">${esc(c.description)}</div>
+    <div class="divider"></div>
+    <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#6b6a63; margin-bottom:8px;">Case activity</div>
+    ${c.auditLog.slice().reverse().map(a=>`
+      <div class="audit-item"><div class="audit-dot"></div><div><div>${esc(a.action)}</div><div class="when">${fmtDateTime(a.at)} — ${esc(a.by)}</div></div></div>
+    `).join('')}
+  </div>`;
+}
+
+function renderMyCases(){
+  const list = myCases();
+  return `
+  <div class="wrap" style="padding-top:36px;">
+    <div class="section-head"><h2>My reports</h2><button class="btn btn-red btn-sm" onclick="navigate('report')">New report</button></div>
+    ${list.length===0 ? `<div class="empty"><div class="stampish">◎</div>You haven't submitted any reports under your account yet.</div>` :
+      list.map(c=>caseRow(c,'track')).join('')}
+  </div>`;
+}
+
+/* ============================================================
+   OFFICER DASHBOARD
+   ============================================================ */
+function renderDashboard(){
+  const incoming = state.cases.filter(c=>c.status==='submitted');
+  const assignedToMe = state.cases.filter(c=>c.assignedTo===state.currentUser.id && c.status!=='resolved' && c.status!=='closed');
+  const resolved = state.cases.filter(c=>c.status==='resolved'||c.status==='closed').length;
+  return `
+  <div class="wrap" style="padding-top:36px;">
+    <div class="section-head"><h2>Officer dashboard</h2><div class="sub">Welcome back, ${esc(state.currentUser.name.split(' ')[0])}</div></div>
+
+    <div class="grid-3" style="margin-bottom:34px;">
+      <div class="card" style="border-left:4px solid var(--orange);">
+        <div style="font-size:12px; color:#8a8880; text-transform:uppercase; letter-spacing:.05em;">Incoming reports</div>
+        <div class="display" style="font-size:32px; margin-top:6px;">${incoming.length}</div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--green);">
+        <div style="font-size:12px; color:#8a8880; text-transform:uppercase; letter-spacing:.05em;">Assigned to me</div>
+        <div class="display" style="font-size:32px; margin-top:6px;">${assignedToMe.length}</div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--red);">
+        <div style="font-size:12px; color:#8a8880; text-transform:uppercase; letter-spacing:.05em;">Total resolved</div>
+        <div class="display" style="font-size:32px; margin-top:6px;">${resolved}</div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2 style="font-size:19px;">New reports awaiting review</h2><button class="btn btn-ghost btn-sm" onclick="navigate('cases')">View all cases</button></div>
+    ${incoming.length===0 ? `<div class="empty">No new reports right now.</div>` : incoming.map(c=>caseRow(c)).join('')}
+
+    <div class="section-head" style="margin-top:30px;"><h2 style="font-size:19px;">My assigned cases</h2></div>
+    ${assignedToMe.length===0 ? `<div class="empty">Nothing assigned to you at the moment.</div>` : assignedToMe.map(c=>caseRow(c)).join('')}
+  </div>`;
+}
+
+function caseRow(c, target){
+  const st = STATUSES[c.status];
+  return `
+  <div class="case-row" onclick="navigate('${target||'case'}', {id:'${c.id}'})">
+    <div class="stamp" style="color:${st.color}; width:44px; height:44px; font-size:8px;"><span>${c.id.split('-')[2]}</span></div>
+    <div class="info">
+      <div class="cat">${esc(c.category)}</div>
+      <div class="desc">${esc(c.description)}</div>
+    </div>
+    <span class="badge ${st.badge}" style="align-self:center;">${st.label}</span>
+    <div class="meta">${c.anonymous?'Anonymous':esc(c.reporterName||'—')}<br>${fmtDate(c.createdAt)}</div>
+  </div>`;
+}
+
+/* ============================================================
+   CASES LIST (officer) with filters
+   ============================================================ */
+function renderCases(){
+  let list = state.cases.slice();
+  if(state.filter.status!=='all') list = list.filter(c=>c.status===state.filter.status);
+  if(state.filter.category!=='all') list = list.filter(c=>c.category===state.filter.category);
+  list.sort((a,b)=> new Date(b.createdAt)-new Date(a.createdAt));
+
+  return `
+  <div class="wrap" style="padding-top:36px;">
+    <div class="section-head"><h2>Case management</h2><div class="sub">${list.length} case${list.length!==1?'s':''}</div></div>
+    <div class="filter-bar">
+      <select onchange="state.filter.status=this.value; render();">
+        <option value="all">All statuses</option>
+        ${Object.keys(STATUSES).map(k=>`<option value="${k}" ${state.filter.status===k?'selected':''}>${STATUSES[k].label}</option>`).join('')}
+      </select>
+      <select onchange="state.filter.category=this.value; render();">
+        <option value="all">All categories</option>
+        ${CATEGORIES.map(c=>`<option ${state.filter.category===c?'selected':''}>${c}</option>`).join('')}
+      </select>
+    </div>
+    ${list.length===0 ? `<div class="empty">No cases match these filters.</div>` : list.map(c=>caseRow(c)).join('')}
+  </div>`;
+}
+
+/* ============================================================
+   CASE DETAIL
+   ============================================================ */
+function renderCaseDetail(){
+  const c = state.cases.find(x=>x.id===state.params.id);
+  if(!c) return `<div class="wrap"><div class="empty">Case not found.</div></div>`;
+  const st = STATUSES[c.status];
+  const officers = state.users.filter(u=>u.role==='officer');
+  const canManage = isOfficer();
+
+  return `
+  <div class="wrap" style="padding-top:32px; max-width:820px;">
+    <button class="btn btn-ghost btn-sm" style="margin-bottom:18px;" onclick="navigate('cases')">← Back to cases</button>
+    <div class="card" style="margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+        <div style="display:flex; gap:16px; align-items:center;">
+          <div class="stamp" style="color:${st.color};"><span>${c.id.split('-')[2]}</span></div>
+          <div>
+            <div class="mono" style="font-size:12px; color:#8a8880;">${c.id}</div>
+            <h2 style="margin:2px 0 0; font-size:22px;">${esc(c.category)}</h2>
+          </div>
+        </div>
+        <span class="badge ${st.badge}" style="font-size:12px;">${st.label}</span>
+      </div>
+      <div class="divider"></div>
+      <div class="grid-2">
+        <div><div class="hint" style="margin:0 0 3px;">Date of incident</div><div style="font-size:14px;">${fmtDate(c.date)}</div></div>
+        <div><div class="hint" style="margin:0 0 3px;">Location</div><div style="font-size:14px;">${esc(c.location)}</div></div>
+        <div><div class="hint" style="margin:0 0 3px;">Reporter</div><div style="font-size:14px;">${c.anonymous?'Anonymous':esc(c.reporterName||'—')}</div></div>
+        <div><div class="hint" style="margin:0 0 3px;">Contact preference</div><div style="font-size:14px; text-transform:capitalize;">${c.contactPref}</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="hint" style="margin:0 0 4px;">Description</div>
+      <div style="font-size:14.5px; margin-bottom:14px;">${esc(c.description)}</div>
+      <div class="hint" style="margin:0 0 4px;">Nature of concern</div>
+      <div style="font-size:14.5px; margin-bottom:14px;">${esc(c.nature)}</div>
+      <div class="hint" style="margin:0 0 4px;">Supporting information</div>
+      <div style="font-size:14.5px;">${esc(c.supportInfo)||'None provided.'}</div>
+    </div>
+
+    ${canManage ? `
+    <div class="card" style="margin-bottom:20px;">
+      <div style="font-weight:600; margin-bottom:14px;">Manage case</div>
+      <div class="grid-2">
+        <div class="field" style="margin-bottom:10px;">
+          <label>Status</label>
+          <select id="cd-status">
+            ${Object.keys(STATUSES).map(k=>`<option value="${k}" ${c.status===k?'selected':''}>${STATUSES[k].label}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Assign to</label>
+          <select id="cd-assign">
+            <option value="">Unassigned</option>
+            ${officers.map(o=>`<option value="${o.id}" ${c.assignedTo===o.id?'selected':''}>${esc(o.name)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-green btn-sm" onclick="updateCase('${c.id}')">Save changes</button>
+      <div class="divider"></div>
+      <label>Add a case note</label>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="cd-note" placeholder="e.g. Requested additional witness statement">
+        <button class="btn btn-ghost btn-sm" onclick="addNote('${c.id}')">Add</button>
+      </div>
+    </div>` : ''}
+
+    <div class="card">
+      <div style="font-weight:600; margin-bottom:12px;">Audit log</div>
+      ${c.auditLog.slice().reverse().map(a=>`
+        <div class="audit-item"><div class="audit-dot"></div><div><div>${esc(a.action)}</div><div class="when">${fmtDateTime(a.at)} — ${esc(a.by)}</div></div></div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+function updateCase(id){
+  const c = state.cases.find(x=>x.id===id);
+  const newStatus = document.getElementById('cd-status').value;
+  const newAssign = document.getElementById('cd-assign').value || null;
+  const actor = state.currentUser.name;
+  if(newStatus !== c.status){
+    c.auditLog.push({action:'Status changed to '+STATUSES[newStatus].label, by:actor, at:new Date().toISOString()});
+    c.status = newStatus;
+  }
+  if(newAssign !== c.assignedTo){
+    const oname = newAssign ? (state.users.find(u=>u.id===newAssign)||{}).name : 'no one';
+    c.auditLog.push({action:'Case assigned to '+oname, by:actor, at:new Date().toISOString()});
+    c.assignedTo = newAssign;
+  }
+  showToast('Case updated.');
+  navigate('case', {id});
+}
+function addNote(id){
+  const c = state.cases.find(x=>x.id===id);
+  const val = document.getElementById('cd-note').value.trim();
+  if(!val) return;
+  c.auditLog.push({action:'Note: '+val, by:state.currentUser.name, at:new Date().toISOString()});
+  navigate('case', {id});
+  showToast('Note added.');
+}
+
+/* ============================================================
+   AWARENESS ADMIN (publish)
+   ============================================================ */
+function renderAwarenessAdmin(){
+  const posts = [...state.posts].sort((a,b)=> new Date(b.publishedAt)-new Date(a.publishedAt));
+  return `
+  <div class="wrap" style="padding-top:36px;">
+    <div class="section-head"><h2>Publish awareness content</h2></div>
+    <div class="card" style="margin-bottom:30px; max-width:640px;">
+      <div class="grid-2">
+        <div class="field"><label>Title</label><input type="text" id="pa-title" placeholder="Content title"></div>
+        <div class="field"><label>Type</label>
+          <select id="pa-type">
+            <option value="article">Article</option>
+            <option value="campaign">Campaign</option>
+            <option value="announcement">Announcement</option>
+            <option value="faq">FAQ</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Body</label><textarea id="pa-body" placeholder="Content text shown to the public"></textarea></div>
+      <button class="btn btn-solid" onclick="publishPost()">Publish</button>
+    </div>
+
+    <div class="section-head"><h2 style="font-size:19px;">Published content</h2></div>
+    <div class="grid-3">
+      ${posts.map(p=>`
+        <div class="post-card">
+          <div class="post-top" style="background:${typeColor(p.type)}"></div>
+          <div class="post-body">
+            <span class="badge ${typeBadge(p.type)}">${p.type}</span>
+            <h3 style="margin-top:10px;">${esc(p.title)}</h3>
+            <p>${esc(p.body)}</p>
+            <div class="post-meta"><span>${p.views} views · ${p.engagements} engagements</span><span>${fmtDate(p.publishedAt)}</span></div>
+          </div>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+function publishPost(){
+  const title = document.getElementById('pa-title').value.trim();
+  const type = document.getElementById('pa-type').value;
+  const body = document.getElementById('pa-body').value.trim();
+  if(!title || !body){ showToast('Add a title and body before publishing.'); return; }
+  state.posts.unshift({id:uid('p'), type, title, body, views:0, engagements:0, feedback:0, publishedAt:new Date().toISOString()});
+  navigate('awareness-admin');
+  showToast('Content published.');
+}
+
+/* ============================================================
+   STATISTICS
+   ============================================================ */
+function renderStats(){
+  const byCategory = CATEGORIES.map(cat=>({label:cat, value: state.cases.filter(c=>c.category===cat).length}));
+  const maxCat = Math.max(1, ...byCategory.map(d=>d.value));
+  const open = state.cases.filter(c=>!['resolved','closed'].includes(c.status)).length;
+  const resolved = state.cases.length - open;
+  const donutPct = state.cases.length ? Math.round(resolved/state.cases.length*100) : 0;
+
+  const months = ['Jul','Aug','Sep','Oct','Nov'];
+  const monthCounts = months.map((m,i)=>({label:m, value: 1 + ((i*7 + state.cases.length) % 5)}));
+  const maxMonth = Math.max(1, ...monthCounts.map(d=>d.value));
+
+  const mostReported = byCategory.slice().sort((a,b)=>b.value-a.value).slice(0,3);
+
+  return `
+  <div class="wrap" style="padding-top:36px;">
+    <div class="section-head"><h2>Reports &amp; statistics</h2></div>
+
+    <div class="grid-2" style="margin-bottom:30px;">
+      <div class="card">
+        <div style="font-weight:600; margin-bottom:4px;">Reports by category</div>
+        <div class="bar-chart">
+          ${byCategory.map(d=>`
+            <div class="bar-col">
+              <div class="bar-value">${d.value}</div>
+              <div class="bar-fill" style="height:${(d.value/maxCat*100)||2}%; background:var(--green);"></div>
+              <div class="bar-label">${d.label.split(' ')[0]}</div>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-weight:600; margin-bottom:14px;">Open vs resolved</div>
+        <div style="display:flex; align-items:center; gap:24px;">
+          <div class="donut" style="background:conic-gradient(var(--green) 0 ${donutPct}%, var(--orange) ${donutPct}% 100%); position:relative;">
+            <div style="position:absolute; inset:22px; background:var(--white); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:600; font-size:20px;">${donutPct}%</div>
+          </div>
+          <div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--green);"></div>Resolved / closed — ${resolved}</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--orange);"></div>Open — ${open}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:30px;">
+      <div class="card">
+        <div style="font-weight:600; margin-bottom:4px;">Monthly report activity</div>
+        <div class="bar-chart">
+          ${monthCounts.map(d=>`
+            <div class="bar-col">
+              <div class="bar-value">${d.value}</div>
+              <div class="bar-fill" style="height:${(d.value/maxMonth*100)||2}%; background:var(--red);"></div>
+              <div class="bar-label">${d.label}</div>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-weight:600; margin-bottom:14px;">Most reported concerns</div>
+        ${mostReported.map((d,i)=>`
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px dashed var(--line);">
+            <span style="font-size:14px;">${i+1}. ${d.label}</span>
+            <span class="badge b-orange">${d.value}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:600; margin-bottom:14px;">Awareness campaign engagement</div>
+      ${state.posts.map(p=>`
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px dashed var(--line);">
+          <span style="font-size:14px;">${esc(p.title)}</span>
+          <span class="hint" style="margin:0;">${p.views} views · ${p.engagements} engagements · ${p.feedback} feedback</span>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   ROOT RENDER
+   ============================================================ */
+function renderView(){
+  switch(state.view){
+    case 'home': return renderHome();
+    case 'login': return renderLogin();
+    case 'register': return renderRegister();
+    case 'report': return renderReportForm();
+    case 'confirm': return renderConfirm();
+    case 'track': return renderTrack();
+    case 'mycases': return renderMyCases();
+    case 'dashboard': return isOfficer() ? renderDashboard() : denied();
+    case 'cases': return isOfficer() ? renderCases() : denied();
+    case 'case': return isOfficer() ? renderCaseDetail() : denied();
+    case 'awareness-admin': return isOfficer() ? renderAwarenessAdmin() : denied();
+    case 'stats': return isOfficer() ? renderStats() : denied();
+    default: return renderHome();
+  }
+}
+function denied(){
+  return `<div class="wrap"><div class="empty" style="margin-top:60px;">Please log in as an officer or administrator to view this page.<br><br><button class="btn btn-solid" onclick="navigate('login')">Log in</button></div></div>`;
+}
+
+function render(){
+  document.getElementById('app').innerHTML = `
+    ${renderNav()}
+    <main>${renderView()}</main>
+    <footer><div class="wrap">
+      <div>Haki Register — a prototype Human Rights Reporting &amp; Awareness Management System.</div>
+      <div>Design demo · Information and Communications University</div>
+    </div></footer>
+    <div id="toast-slot">${toastHtml()}</div>
+  `;
+}
+render();
+</script>
+</body>
+</html>
